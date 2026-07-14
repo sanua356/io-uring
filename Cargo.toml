@@ -35,3 +35,8 @@ bindgen = { version = "0.65", optional = true }
 anyhow = "1"
 socket2 = "0.5"
 slab = "0.4"
+
+[patch.crates-io]
+libc = { git = "https://github.com/helce/libc", tag = "0.2.186" }
+linux_raw_sys_04 = { package = "linux-raw-sys", git = "https://github.com/helce/linux-raw-sys", tag = "v0.4.15" }
+rustix_0_38 = { package = "rustix", git = "https://github.com/helce/rustix", tag = "0.38.44" }
