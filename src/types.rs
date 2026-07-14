@@ -48,7 +48,20 @@ use std::marker::PhantomData;
 use std::num::NonZeroU32;
 use std::os::unix::io::RawFd;
 
+#[deprecated]
 pub use sys::__kernel_rwf_t as RwFlags;
+#[cfg(not(target_arch = "e2k"))]
+pub use sys::{
+    io_uring_region_desc, io_uring_zcrx_area_reg, io_uring_zcrx_cqe, io_uring_zcrx_ifq_reg,
+    io_uring_zcrx_rqe, IORING_MEM_REGION_TYPE_USER, IORING_ZCRX_AREA_SHIFT, IOU_PBUF_RING_INC,
+    IOU_PBUF_RING_MMAP,
+};
+
+// From linux/io_uring.h
+//
+// NOTE: bindgen skips this due to the expression so we define it manually.
+#[cfg(not(target_arch = "e2k"))]
+pub const IORING_ZCRX_AREA_MASK: u64 = !((1u64 << IORING_ZCRX_AREA_SHIFT) - 1);
 
 /// Opaque types, you should use [`statx`](struct@libc::statx) instead.
 #[repr(C)]
